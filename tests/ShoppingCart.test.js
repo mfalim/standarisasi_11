@@ -1,4 +1,3 @@
-
 const ShoppingCart = require('../src/shoppingCart');
 
 describe('ShoppingCart', () => {
@@ -30,13 +29,13 @@ describe('ShoppingCart', () => {
         });
 
         test('should throw error when item has no name', () => {
-            expect(() => cart.addItem({ price: 1000 }))
-                .toThrow('Invalid item');
+            expect(() => cart.addItem({ price: 1000 })).toThrow('Invalid item');
         });
 
         test('should throw error when price is negative', () => {
-            expect(() => cart.addItem({ name: 'X', price: -1 }))
-                .toThrow('Price cannot be negative');
+            expect(() => cart.addItem({ name: 'X', price: -1 })).toThrow(
+                'Price cannot be negative'
+            );
         });
     });
 
@@ -50,8 +49,7 @@ describe('ShoppingCart', () => {
         });
 
         test('should throw error when removing non-existent item', () => {
-            expect(() => cart.removeItem('Ghost'))
-                .toThrow('Item not found');
+            expect(() => cart.removeItem('Ghost')).toThrow('Item not found');
         });
     });
 
@@ -91,13 +89,15 @@ describe('ShoppingCart', () => {
         });
 
         test('should throw error when discount out of range', () => {
-            expect(() => cart.calculateTotal(1.5))
-                .toThrow('Invalid discount rate');
+            expect(() => cart.calculateTotal(1.5)).toThrow(
+                'Invalid discount rate'
+            );
         });
 
         test('should throw error when tax out of range', () => {
-            expect(() => cart.calculateTotal(0, -0.1))
-                .toThrow('Invalid tax rate');
+            expect(() => cart.calculateTotal(0, -0.1)).toThrow(
+                'Invalid tax rate'
+            );
         });
     });
 
